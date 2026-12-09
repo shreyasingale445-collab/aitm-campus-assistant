@@ -1,0 +1,304 @@
+/* AITM Campus Assistant - dark theme */
+:root {
+  color-scheme: dark;
+  --page: #101827;
+  --panel: #192338;
+  --panel-2: #222d45;
+  --border: #2d3a56;
+  --text: #edf2ff;
+  --muted: #aab6cc;
+  --accent: #6f91f5;
+  --accent-hover: #83a1ff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Lexend", system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+body { min-height: 100vh; }
+
+button, select, textarea { font: inherit; }
+
+button {
+  cursor: pointer;
+  color: var(--text);
+}
+
+.app {
+  width: min(1050px, 100%);
+  height: 100vh;
+  min-height: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #101827;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tools select, .ghost {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #1b263c;
+  color: var(--text);
+}
+
+.ghost:hover { background: #293650; }
+
+.chat {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  scroll-behavior: smooth;
+}
+
+.empty {
+  margin: auto;
+  max-width: 650px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty p { margin: 0 0 16px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.chip {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.chip:hover { border-color: var(--accent); }
+
+.msg {
+  max-width: min(82%, 780px);
+  padding: 14px 17px;
+  border-radius: 17px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #101827;
+  border-bottom-right-radius: 5px;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--panel-2);
+  color: var(--text);
+  border-bottom-left-radius: 5px;
+}
+
+.msg.assistant .markdown-body { line-height: 1.65; overflow-wrap: anywhere; }
+.msg.assistant .markdown-body > :first-child { margin-top: 0; }
+.msg.assistant .markdown-body > :last-child { margin-bottom: 0; }
+.msg.assistant .markdown-body p { margin: 0 0 .8em; }
+.msg.assistant .markdown-body h1,
+.msg.assistant .markdown-body h2,
+.msg.assistant .markdown-body h3,
+.msg.assistant .markdown-body h4 {
+  margin: 1em 0 .45em;
+  line-height: 1.3;
+}
+.msg.assistant .markdown-body ul,
+.msg.assistant .markdown-body ol {
+  padding-left: 1.5em;
+  margin: .45em 0 .85em;
+}
+.msg.assistant .markdown-body li { margin: .2em 0; }
+.msg.assistant .markdown-body blockquote {
+  margin: .8em 0;
+  padding: .25em .9em;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+.msg.assistant .markdown-body pre {
+  overflow-x: auto;
+  padding: .85em;
+  border-radius: 9px;
+  background: #111a2b;
+  margin: .7em 0;
+}
+.msg.assistant .markdown-body code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: .92em;
+}
+.msg.assistant .markdown-body :not(pre) > code {
+  padding: .12em .35em;
+  border-radius: 5px;
+  background: rgba(0,0,0,.22);
+}
+.msg.assistant .markdown-body table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: .8em 0;
+}
+.msg.assistant .markdown-body th,
+.msg.assistant .markdown-body td {
+  border: 1px solid var(--border);
+  padding: .5em .7em;
+  text-align: left;
+}
+.msg.assistant .markdown-body th { background: rgba(111,145,245,.12); }
+.msg.assistant .markdown-body a { color: #9bb4ff; text-decoration: underline; }
+.msg.assistant .markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1em 0;
+}
+
+.composer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.composer textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 150px;
+  resize: vertical;
+  padding: 13px 15px;
+  border: 1px solid #425274;
+  border-radius: 13px;
+  outline: none;
+  background: var(--panel-2);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.composer textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(111,145,245,.18);
+}
+
+.composer textarea::placeholder { color: #8794ad; }
+
+.mic, .send {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.mic {
+  width: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+
+.send {
+  padding: 0 20px;
+  background: var(--accent);
+  color: #101827;
+  font-weight: 600;
+}
+
+.send:hover { background: var(--accent-hover); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 650px) {
+  .app { min-height: 100vh; height: 100dvh; }
+  .top { align-items: flex-start; padding: 14px; flex-direction: column; }
+  .brand h1 { font-size: 19px; }
+  .tools { width: 100%; }
+  .tools select { flex: 1; min-width: 0; }
+  .ghost { padding: 0 10px; }
+  .chat { padding: 16px 12px; }
+  .msg { max-width: 94%; }
+  .composer { padding: 10px; gap: 7px; }
+  .send { padding: 0 14px; }
+}
